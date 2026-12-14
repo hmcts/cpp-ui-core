@@ -1,0 +1,63 @@
+<pdk-form-field label="Booking type (optional)" labelType="small" hintText="i.e. video link">
+  <pdk-select
+    name="bookingType"
+    justified
+    [options]="bookingTypeOptions"
+    [ngModel]="bookingType()"
+    (ngModelChange)="changeBookingType($event)"
+  >
+  </pdk-select>
+</pdk-form-field>
+
+@switch (bookingType()) { @case (bookingTypes.TELEPHONE) {
+<pdk-form-field
+  label="Enter Telephone - CVP number"
+  labelType="small"
+  [errorMessages]="telephoneNumberErrorMessages"
+>
+  <input
+    type="text"
+    pdk-text-input
+    pdk-input
+    name="telephoneNumber"
+    data-test-id="cloudVideoPlatformTelephoneNumber"
+    [ngModel]="telephoneNumber()"
+    (ngModelChange)="telephoneNumber.set($event)"
+    required
+  />
+</pdk-form-field>
+} @case (bookingTypes.VIDEO) {
+<pdk-form-field
+  label="Enter Video - CVP link"
+  labelType="small"
+  [errorMessages]="joiningLinkErrorMessages"
+>
+  <input
+    type="text"
+    pdk-text-input
+    pdk-input
+    name="joiningLink"
+    data-test-id="cloudVideoPlatformJoiningLink"
+    [ngModel]="joiningLink()"
+    (ngModelChange)="joiningLink.set($event)"
+    required
+  />
+</pdk-form-field>
+} } @if (bookingType() !== noBookingType) {
+<pdk-form-field
+  label="Enter Access code (PIN)"
+  labelType="small"
+  [errorMessages]="pinErrorMessages"
+>
+  <input
+    type="text"
+    pdk-text-input
+    pdk-input
+    name="pin"
+    data-test-id="cloudVideoPlatformPin"
+    [ngModel]="pin()"
+    (ngModelChange)="pin.set($event)"
+    required
+  />
+</pdk-form-field>
+}

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 
 import {
   PdkCheckboxGroupComponent,
@@ -6,6 +6,7 @@ import {
   PdkButton,
   PdkCore,
   PdkForm,
+  PdkFormComponent,
   PdkGrid,
   PdkRadio,
   PdkRadioGroupComponent,
@@ -24,6 +25,7 @@ import * as utils from '../../utils';
 import { HearingType, RotaBusinessType, sortSelectOptionAlphabetical } from '@cpp/reference-data';
 import { HearingSlotsTableComponent } from '../hearing-slots-table/hearing-slots-table.component';
 import { FormsModule } from '@angular/forms';
+import { CloudVideoPlatformBookingTypeComponent } from '../cloud-video-platform-booking-type/cloud-video-platform-booking-type.component';
 
 @Component({
   selector: 'magistrates-scheduling-slots',
@@ -31,6 +33,7 @@ import { FormsModule } from '@angular/forms';
   styles: [''],
   imports: [
     HearingSlotsTableComponent,
+    CloudVideoPlatformBookingTypeComponent,
     PdkCheckboxGroupComponent,
     PdkPaginationComponent,
     PdkSelectComponent,
@@ -52,6 +55,7 @@ export class MagistratesSchedulingSlotsComponent {
   @Input() pageSize = 10;
   @Input() totalResults = 0;
   @Input() formConfig: AllocationsFormConfig | undefined;
+  @Input() showBookingType = false;
 
   @Input()
   set rotaBusinessTypes(rotaBusinessTypes: RotaBusinessType[]) {
@@ -87,6 +91,11 @@ export class MagistratesSchedulingSlotsComponent {
   @Output() hearingSlotAllocations = new EventEmitter<SchedulingSlotAllocationSubmit>();
   @Output() pageChange = new EventEmitter<number>();
 
+  @ViewChild(PdkFormComponent) slotsForm?: PdkFormComponent;
+  @ViewChild(CloudVideoPlatformBookingTypeComponent)
+  cloudVideoPlatformBookingType?: CloudVideoPlatformBookingTypeComponent;
+
+  slotsFormErrors: ValidationError[] | null = null;
   selectedHearingTypeId: string | null = null;
   selectedHearingSlotTimestamps: { [courtScheduleId: string]: string } = {};
   allocations: HearingSlotAllocation[] = [];
@@ -107,6 +116,11 @@ export class MagistratesSchedulingSlotsComponent {
   }
 
   handleSubmitAllocations() {
+    if (this.cloudVideoPlatformBookingType && !this.slotsForm?.ngSubmit()) {
+      this.errors.emit(this.slotsFormErrors);
+      return;
+    }
+
     if (this.validateAllocations(this.allocations)) {
       this.errors.emit(null);
       this.allocations.sort((a, b) => +new Date(a.hearingSlotTime) - +new Date(b.hearingSlotTime));
@@ -116,7 +130,8 @@ export class MagistratesSchedulingSlotsComponent {
         sendNotificationToParties: this.sendNotificationToParties,
         hearingType: this._hearingTypes.find(
           (hearingType) => hearingType.id === this.selectedHearingTypeId
-        )
+        ),
+        ...this.cloudVideoPlatformBookingType?.booking()
       });
     } else {
       this.errors.emit([

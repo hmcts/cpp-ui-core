@@ -1,5 +1,6 @@
 import { HearingType } from '@cpp/reference-data';
 import { HearingSlot, HearingSlotAllocation, SearchHearingSlotsParams } from './hearingSlot';
+import { BookingTypeDetails, CloudVideoPlatformBookingType } from './bookingType';
 
 export type AllocationsFormConfigField = 'hearingType' | 'sendNotificationToParties';
 
@@ -7,6 +8,8 @@ export interface SchedulingSlotAllocationSubmit {
   hearingSlotAllocations: HearingSlotAllocation[];
   sendNotificationToParties?: boolean;
   hearingType?: HearingType;
+  bookingType?: CloudVideoPlatformBookingType;
+  bookingTypeDetails?: BookingTypeDetails;
 }
 
 export interface AllocationsFormConfig {

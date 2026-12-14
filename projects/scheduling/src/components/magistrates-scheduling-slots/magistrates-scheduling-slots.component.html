@@ -1,6 +1,6 @@
 @if (totalResults > 0) {
 <div id="findSessionsSlots">
-  <form pdk-form novalidate>
+  <form pdk-form novalidate (errors)="slotsFormErrors = $event">
     @switch (selectionMode) { @case ('single') {
     <pdk-radio-group
       [ngModel]="selectedSlotsModel"
@@ -82,6 +82,14 @@
         </pdk-form-field>
       </pdk-grid>
       }
+    </pdk-grid>
+    } @if (showBookingType) {
+    <pdk-grid container>
+      <pdk-grid full pdk-padding-horizontal="0">
+        <pdk-grid one-third>
+          <cloud-video-platform-booking-type />
+        </pdk-grid>
+      </pdk-grid>
     </pdk-grid>
     }
     <div>

@@ -1,10 +1,278 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown below the hearing type 1`] = `
+<magistrates-scheduling-slots
+  _hearingTypes={[Function Array]}
+  _sendNotificationToParties="false"
+  allocations={[Function Array]}
+  cloudVideoPlatformBookingType={[Function CloudVideoPlatformBookingTypeComponent]}
+  currentPage={[Function Number]}
+  errors={[Function EventEmitter_]}
+  formConfig={[Function Object]}
+  hearingSlotAllocations={[Function EventEmitter_]}
+  hearingSlotMinutes="0"
+  hearingSlots={[Function Array]}
+  hearingTypeDisabled="false"
+  hearingTypesOptions={[Function Array]}
+  maxPages={[Function Number]}
+  pageChange={[Function EventEmitter_]}
+  pageSize={[Function Number]}
+  rotaBusinessTypesByCode={[Function Object]}
+  selectedHearingSlotTimestamps={[Function Object]}
+  selectedHearingTypeId={[Function String]}
+  selectedSlotsModel={[Function Array]}
+  selectionMode={[Function String]}
+  showBookingType={[Function Boolean]}
+  slotsForm={[Function _PdkFormComponent]}
+  slotsFormErrors="null"
+  totalResults={[Function Number]}
+>
+  <div
+    id="findSessionsSlots"
+  >
+    <form
+      class="ng-untouched ng-pristine ng-valid"
+      novalidate=""
+      pdk-form=""
+    >
+      <pdk-radio-group
+        class="ng-untouched ng-pristine ng-valid"
+      >
+        <div
+          class="govuk-radios"
+        >
+          <hearing-slots-table>
+            <table
+              class="govuk-!-margin-bottom-3 govuk-table"
+              data-test-id="hearingSlots"
+              pdk-margin-bottom="3"
+              pdk-table=""
+            >
+              <thead
+                class="govuk-table__head"
+                pdk-table-head=""
+              >
+                <tr
+                  class="govuk-table__row"
+                  pdk-table-row=""
+                >
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 40px;"
+                  >
+                    <span
+                      class="govuk-visually-hidden"
+                      pdk-visually-hidden=""
+                    >
+                      Action
+                    </span>
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 100px;"
+                  >
+                    Date
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 180px;"
+                  >
+                    Court Details
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 130px;"
+                  >
+                    Business
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 210px;"
+                  >
+                    Session
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 100px;"
+                  >
+                    Time/slots remaining
+                  </th>
+                  <th
+                    class="govuk-table__cell"
+                    pdk-table-header=""
+                    scope="col"
+                    style="width: 210px;"
+                  >
+                    Booked
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="govuk-table__body"
+                pdk-table-body=""
+              >
+              </tbody>
+            </table>
+          </hearing-slots-table>
+        </div>
+      </pdk-radio-group>
+      <pdk-grid
+        class="govuk-grid-row"
+        container=""
+      >
+        <pdk-grid
+          class="govuk-!-padding-left-0 govuk-!-padding-right-0 govuk-grid-column-full"
+          full=""
+          pdk-padding-horizontal="0"
+        >
+          <pdk-grid
+            class="govuk-grid-column-one-third"
+            one-third=""
+          >
+            <pdk-form-field
+              hinttext="Please select your hearing type"
+              label="Hearing type"
+              labeltype="small"
+            >
+              <pdk-form-group
+                class="pdk-form-group"
+              >
+                <label
+                  class="govuk-label govuk-label--s"
+                  for="pdk-select-12"
+                >
+                   Hearing type 
+                </label>
+                <pdk-hint
+                  class="govuk-hint"
+                >
+                  <div>
+                     Please select your hearing type 
+                  </div>
+                </pdk-hint>
+                <pdk-select
+                  class="ng-untouched ng-pristine ng-valid"
+                  justified=""
+                  required=""
+                >
+                  <select
+                    class="govuk-select pdk-select--justified"
+                    id="pdk-select-12"
+                    name="hearingTypeId"
+                    required=""
+                  >
+                    <option
+                      value="1"
+                    >
+                       Trial 
+                    </option>
+                  </select>
+                </pdk-select>
+              </pdk-form-group>
+            </pdk-form-field>
+          </pdk-grid>
+        </pdk-grid>
+      </pdk-grid>
+      <pdk-grid
+        class="govuk-grid-row"
+        container=""
+      >
+        <pdk-grid
+          class="govuk-!-padding-left-0 govuk-!-padding-right-0 govuk-grid-column-full"
+          full=""
+          pdk-padding-horizontal="0"
+        >
+          <pdk-grid
+            class="govuk-grid-column-one-third"
+            one-third=""
+          >
+            <cloud-video-platform-booking-type>
+              <pdk-form-field
+                hinttext="i.e. video link"
+                label="Booking type (optional)"
+                labeltype="small"
+              >
+                <pdk-form-group
+                  class="pdk-form-group"
+                >
+                  <label
+                    class="govuk-label govuk-label--s"
+                    for="pdk-select-10"
+                  >
+                     Booking type (optional) 
+                  </label>
+                  <pdk-hint
+                    class="govuk-hint"
+                  >
+                    <div>
+                       i.e. video link 
+                    </div>
+                  </pdk-hint>
+                  <pdk-select
+                    class="ng-untouched ng-pristine ng-valid"
+                    justified=""
+                    name="bookingType"
+                  >
+                    <select
+                      class="govuk-select pdk-select--justified"
+                      id="pdk-select-10"
+                      name="bookingType"
+                    >
+                      <option
+                        value=""
+                      >
+                         No booking type 
+                      </option>
+                      <option
+                        value="VIDCVP"
+                      >
+                         Video - CVP 
+                      </option>
+                      <option
+                        value="TELCVP"
+                      >
+                         Telephone - CVP 
+                      </option>
+                    </select>
+                  </pdk-select>
+                </pdk-form-group>
+              </pdk-form-field>
+            </cloud-video-platform-booking-type>
+          </pdk-grid>
+        </pdk-grid>
+      </pdk-grid>
+      <div>
+        <button
+          class="govuk-button"
+          data-test-id="submitSlots"
+          pdk-button=""
+        >
+           Save and continue 
+        </button>
+      </div>
+    </form>
+  </div>
+</magistrates-scheduling-slots>
+`;
+
 exports[`MagistratesSchedulingSlotsComponent should render 1`] = `
 <magistrates-scheduling-slots
   _hearingTypes={[Function Array]}
   _sendNotificationToParties="false"
   allocations={[Function Array]}
+  cloudVideoPlatformBookingType="undefined"
   currentPage={[Function Number]}
   errors={[Function EventEmitter_]}
   hearingSlotAllocations={[Function EventEmitter_]}
@@ -20,6 +288,9 @@ exports[`MagistratesSchedulingSlotsComponent should render 1`] = `
   selectedHearingTypeId="null"
   selectedSlotsModel={[Function Array]}
   selectionMode={[Function String]}
+  showBookingType="false"
+  slotsForm="undefined"
+  slotsFormErrors="null"
   totalResults="0"
 >
 </magistrates-scheduling-slots>
