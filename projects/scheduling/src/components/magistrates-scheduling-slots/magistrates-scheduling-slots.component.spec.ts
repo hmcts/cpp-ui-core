@@ -2,7 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MagistratesSchedulingSlotsComponent } from './magistrates-scheduling-slots.component';
 import { DatePipe } from '@angular/common';
 import { HearingType, RotaBusinessType } from '@cpp/reference-data';
-import { HearingSlotAllocation } from '../../types';
+import { CloudVideoPlatformBookingType, HearingSlotAllocation } from '../../types';
+import { ValidationError } from '@cpp/pdk';
 
 describe('MagistratesSchedulingSlotsComponent', () => {
   let component: MagistratesSchedulingSlotsComponent;
@@ -96,6 +97,110 @@ describe('MagistratesSchedulingSlotsComponent', () => {
           hearingType: expect.objectContaining({ id: '1' })
         })
       );
+    });
+  });
+
+  describe('booking type', () => {
+    let emittedErrors: (ValidationError[] | null)[];
+
+    const render = async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+
+    const bookingTypeFields = () => component.cloudVideoPlatformBookingType!;
+
+    beforeEach(async () => {
+      component.totalResults = 1;
+      component.selectionMode = 'single';
+      component.formConfig = { formFields: ['hearingType'] };
+      component.hearingTypes = [
+        { id: '1', hearingDescription: 'Trial' }
+      ] as unknown as HearingType[];
+      component.hearingType = { id: '1', hearingDescription: 'Trial' } as HearingType;
+      component.allocations = [
+        {
+          hearingSlot: { courtScheduleId: '1', slotBased: true, sessionDate: '2025-04-09' },
+          hearingSlotTime: '2025-04-09T09:00:00.000Z'
+        }
+      ] as unknown as HearingSlotAllocation[];
+      emittedErrors = [];
+      component.errors.subscribe((errors) => emittedErrors.push(errors));
+      jest.spyOn(component.hearingSlotAllocations, 'emit');
+    });
+
+    it('is not shown by default', async () => {
+      await render();
+
+      expect(component.showBookingType).toBe(false);
+      expect(component.cloudVideoPlatformBookingType).toBeUndefined();
+    });
+
+    describe('when shown', () => {
+      beforeEach(async () => {
+        component.showBookingType = true;
+        await render();
+      });
+
+      it('is shown below the hearing type', () => {
+        expect(fixture).toMatchSnapshot();
+      });
+
+      it('allocates the hearing without a booking when "No booking type" is kept', () => {
+        component.handleSubmitAllocations();
+
+        expect(component.hearingSlotAllocations.emit).toHaveBeenCalledWith(
+          expect.not.objectContaining({ bookingType: expect.anything() })
+        );
+      });
+
+      it('stops the allocation with an error for each Cloud Video Platform field not entered', async () => {
+        bookingTypeFields().changeBookingType(CloudVideoPlatformBookingType.TELEPHONE);
+        await render();
+
+        component.handleSubmitAllocations();
+
+        expect(component.hearingSlotAllocations.emit).not.toHaveBeenCalled();
+        expect(emittedErrors[emittedErrors.length - 1]?.map(({ message }) => message)).toEqual([
+          'Enter the telephone number',
+          'Enter the access code (PIN)'
+        ]);
+      });
+
+      it('allocates the hearing with the Telephone - CVP booking entered', async () => {
+        bookingTypeFields().changeBookingType(CloudVideoPlatformBookingType.TELEPHONE);
+        await render();
+        bookingTypeFields().telephoneNumber.set('01632 960000');
+        bookingTypeFields().pin.set('123456');
+        await render();
+
+        component.handleSubmitAllocations();
+
+        expect(component.hearingSlotAllocations.emit).toHaveBeenCalledWith(
+          expect.objectContaining({
+            bookingType: CloudVideoPlatformBookingType.TELEPHONE,
+            bookingTypeDetails: { telephoneNumber: '01632 960000', pin: '123456' }
+          })
+        );
+      });
+
+      it('allocates the hearing with the Video - CVP booking entered', async () => {
+        bookingTypeFields().changeBookingType(CloudVideoPlatformBookingType.VIDEO);
+        await render();
+        bookingTypeFields().joiningLink.set('https://join.example.test/hearing');
+        bookingTypeFields().pin.set('123456');
+        await render();
+
+        component.handleSubmitAllocations();
+
+        expect(component.hearingSlotAllocations.emit).toHaveBeenCalledWith(
+          expect.objectContaining({
+            bookingType: CloudVideoPlatformBookingType.VIDEO,
+            bookingTypeDetails: { joiningLink: 'https://join.example.test/hearing', pin: '123456' }
+          })
+        );
+      });
     });
   });
 });
