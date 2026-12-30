@@ -9,6 +9,9 @@ export const allocationFormConfigs: Record<string, AllocationsFormConfig> = {
   showHearingType: {
     formFields: ['hearingType']
   },
+  showHearingTypeAndBookingType: {
+    formFields: ['hearingType', 'bookingType']
+  },
   showNotification: {
     formFields: ['sendNotificationToParties']
   },

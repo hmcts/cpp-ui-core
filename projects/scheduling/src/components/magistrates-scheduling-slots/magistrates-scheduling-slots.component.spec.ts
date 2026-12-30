@@ -130,21 +130,28 @@ describe('MagistratesSchedulingSlotsComponent', () => {
       jest.spyOn(component.hearingSlotAllocations, 'emit');
     });
 
-    it('is not shown by default', async () => {
+    it('is not shown when the form config does not include it', async () => {
       await render();
 
-      expect(component.showBookingType).toBe(false);
       expect(component.cloudVideoPlatformBookingType).toBeUndefined();
     });
 
     describe('when shown', () => {
       beforeEach(async () => {
-        component.showBookingType = true;
+        component.formConfig = { formFields: ['hearingType', 'bookingType'] };
         await render();
       });
 
-      it('is shown below the hearing type', () => {
+      it('is shown next to the hearing type', () => {
         expect(fixture).toMatchSnapshot();
+      });
+
+      it('is shown without the hearing type when it is the only field', async () => {
+        component.formConfig = { formFields: ['bookingType'] };
+        await render();
+
+        expect(component.cloudVideoPlatformBookingType).toBeDefined();
+        expect(fixture.nativeElement.querySelector('[name="hearingTypeId"]')).toBeNull();
       });
 
       it('allocates the hearing without a booking when "No booking type" is kept', () => {

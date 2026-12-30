@@ -14,56 +14,61 @@ exports[`CloudVideoPlatformBookingTypeComponent No booking type is selected by d
   telephoneNumber={[Function Function]}
   telephoneNumberErrorMessages={[Function Array]}
 >
-  <pdk-form-field
-    hinttext="i.e. video link"
-    label="Booking type (optional)"
-    labeltype="small"
+  <pdk-grid
+    class="govuk-grid-column-one-third"
+    one-third=""
   >
-    <pdk-form-group
-      class="pdk-form-group"
+    <pdk-form-field
+      hinttext="i.e. video link"
+      label="Booking type (optional)"
+      labeltype="small"
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-select-2"
+      <pdk-form-group
+        class="pdk-form-group"
       >
-         Booking type (optional) 
-      </label>
-      <pdk-hint
-        class="govuk-hint"
-      >
-        <div>
-           i.e. video link 
-        </div>
-      </pdk-hint>
-      <pdk-select
-        class="ng-untouched ng-pristine ng-valid"
-        justified=""
-        name="bookingType"
-      >
-        <select
-          class="govuk-select pdk-select--justified"
-          id="pdk-select-2"
+        <label
+          class="govuk-label govuk-label--s"
+          for="pdk-select-2"
+        >
+           Booking type (optional) 
+        </label>
+        <pdk-hint
+          class="govuk-hint"
+        >
+          <div>
+             i.e. video link 
+          </div>
+        </pdk-hint>
+        <pdk-select
+          class="ng-untouched ng-pristine ng-valid"
+          justified=""
           name="bookingType"
         >
-          <option
-            value=""
+          <select
+            class="govuk-select pdk-select--justified"
+            id="pdk-select-2"
+            name="bookingType"
           >
-             No booking type 
-          </option>
-          <option
-            value="VIDCVP"
-          >
-             Video - CVP 
-          </option>
-          <option
-            value="TELCVP"
-          >
-             Telephone - CVP 
-          </option>
-        </select>
-      </pdk-select>
-    </pdk-form-group>
-  </pdk-form-field>
+            <option
+              value=""
+            >
+               No booking type 
+            </option>
+            <option
+              value="VIDCVP"
+            >
+               Video - CVP 
+            </option>
+            <option
+              value="TELCVP"
+            >
+               Telephone - CVP 
+            </option>
+          </select>
+        </pdk-select>
+      </pdk-form-group>
+    </pdk-form-field>
+  </pdk-grid>
 </cloud-video-platform-booking-type>
 `;
 
@@ -81,104 +86,126 @@ exports[`CloudVideoPlatformBookingTypeComponent Telephone - CVP shows the teleph
   telephoneNumber={[Function Function]}
   telephoneNumberErrorMessages={[Function Array]}
 >
-  <pdk-form-field
-    hinttext="i.e. video link"
-    label="Booking type (optional)"
-    labeltype="small"
+  <pdk-grid
+    class="govuk-grid-column-one-third"
+    one-third=""
   >
-    <pdk-form-group
-      class="pdk-form-group"
+    <pdk-form-field
+      hinttext="i.e. video link"
+      label="Booking type (optional)"
+      labeltype="small"
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-select-6"
+      <pdk-form-group
+        class="pdk-form-group"
       >
-         Booking type (optional) 
-      </label>
-      <pdk-hint
-        class="govuk-hint"
-      >
-        <div>
-           i.e. video link 
-        </div>
-      </pdk-hint>
-      <pdk-select
-        class="ng-untouched ng-pristine ng-valid"
-        justified=""
-        name="bookingType"
-      >
-        <select
-          class="govuk-select pdk-select--justified"
-          id="pdk-select-6"
+        <label
+          class="govuk-label govuk-label--s"
+          for="pdk-select-6"
+        >
+           Booking type (optional) 
+        </label>
+        <pdk-hint
+          class="govuk-hint"
+        >
+          <div>
+             i.e. video link 
+          </div>
+        </pdk-hint>
+        <pdk-select
+          class="ng-untouched ng-pristine ng-valid"
+          justified=""
           name="bookingType"
         >
-          <option
-            value=""
+          <select
+            class="govuk-select pdk-select--justified"
+            id="pdk-select-6"
+            name="bookingType"
           >
-             No booking type 
-          </option>
-          <option
-            value="VIDCVP"
-          >
-             Video - CVP 
-          </option>
-          <option
-            value="TELCVP"
-          >
-             Telephone - CVP 
-          </option>
-        </select>
-      </pdk-select>
-    </pdk-form-group>
-  </pdk-form-field><pdk-form-field
-    label="Enter Telephone - CVP number"
-    labeltype="small"
+            <option
+              value=""
+            >
+               No booking type 
+            </option>
+            <option
+              value="VIDCVP"
+            >
+               Video - CVP 
+            </option>
+            <option
+              value="TELCVP"
+            >
+               Telephone - CVP 
+            </option>
+          </select>
+        </pdk-select>
+      </pdk-form-group>
+    </pdk-form-field>
+  </pdk-grid><pdk-grid
+    class="govuk-!-padding-left-0 govuk-!-padding-right-0 govuk-grid-column-full"
+    full=""
+    pdk-padding-horizontal="0"
   >
-    <pdk-form-group
-      class="pdk-form-group"
+    <pdk-grid
+      class="govuk-grid-column-one-third"
+      one-third=""
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-form-control-7"
+      <pdk-form-field
+        label="Enter Telephone - CVP number"
+        labeltype="small"
       >
-         Enter Telephone - CVP number 
-      </label>
-      <input
-        class="ng-untouched ng-pristine ng-invalid govuk-input"
-        data-test-id="cloudVideoPlatformTelephoneNumber"
-        id="pdk-form-control-7"
-        name="telephoneNumber"
-        pdk-input=""
-        pdk-text-input=""
-        required=""
-        type="text"
-      />
-    </pdk-form-group>
-  </pdk-form-field><pdk-form-field
-    label="Enter Access code (PIN)"
-    labeltype="small"
-  >
-    <pdk-form-group
-      class="pdk-form-group"
+        <pdk-form-group
+          class="pdk-form-group"
+        >
+          <label
+            class="govuk-label govuk-label--s"
+            for="pdk-form-control-8"
+          >
+             Enter Telephone - CVP number 
+          </label>
+          <input
+            class="ng-untouched ng-pristine ng-invalid govuk-input"
+            data-test-id="cloudVideoPlatformTelephoneNumber"
+            id="pdk-form-control-8"
+            name="telephoneNumber"
+            pdk-input=""
+            pdk-text-input=""
+            required=""
+            type="text"
+          />
+        </pdk-form-group>
+      </pdk-form-field>
+    </pdk-grid>
+    <pdk-grid
+      class="govuk-grid-column-one-third"
+      one-third=""
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-form-control-8"
+      <pdk-form-field
+        label="Enter Access code (PIN)"
+        labeltype="small"
       >
-         Enter Access code (PIN) 
-      </label>
-      <input
-        class="ng-untouched ng-pristine ng-invalid govuk-input"
-        data-test-id="cloudVideoPlatformPin"
-        id="pdk-form-control-8"
-        name="pin"
-        pdk-input=""
-        pdk-text-input=""
-        required=""
-        type="text"
-      />
-    </pdk-form-group>
-  </pdk-form-field>
+        <pdk-form-group
+          class="pdk-form-group"
+        >
+          <label
+            class="govuk-label govuk-label--s"
+            for="pdk-form-control-7"
+          >
+             Enter Access code (PIN) 
+          </label>
+          <input
+            class="ng-untouched ng-pristine ng-invalid govuk-input"
+            data-test-id="cloudVideoPlatformPin"
+            id="pdk-form-control-7"
+            name="pin"
+            pdk-input=""
+            pdk-text-input=""
+            required=""
+            type="text"
+          />
+        </pdk-form-group>
+      </pdk-form-field>
+    </pdk-grid>
+  </pdk-grid>
 </cloud-video-platform-booking-type>
 `;
 
@@ -196,103 +223,125 @@ exports[`CloudVideoPlatformBookingTypeComponent Video - CVP shows the video link
   telephoneNumber={[Function Function]}
   telephoneNumberErrorMessages={[Function Array]}
 >
-  <pdk-form-field
-    hinttext="i.e. video link"
-    label="Booking type (optional)"
-    labeltype="small"
+  <pdk-grid
+    class="govuk-grid-column-one-third"
+    one-third=""
   >
-    <pdk-form-group
-      class="pdk-form-group"
+    <pdk-form-field
+      hinttext="i.e. video link"
+      label="Booking type (optional)"
+      labeltype="small"
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-select-14"
+      <pdk-form-group
+        class="pdk-form-group"
       >
-         Booking type (optional) 
-      </label>
-      <pdk-hint
-        class="govuk-hint"
-      >
-        <div>
-           i.e. video link 
-        </div>
-      </pdk-hint>
-      <pdk-select
-        class="ng-untouched ng-pristine ng-valid"
-        justified=""
-        name="bookingType"
-      >
-        <select
-          class="govuk-select pdk-select--justified"
-          id="pdk-select-14"
+        <label
+          class="govuk-label govuk-label--s"
+          for="pdk-select-14"
+        >
+           Booking type (optional) 
+        </label>
+        <pdk-hint
+          class="govuk-hint"
+        >
+          <div>
+             i.e. video link 
+          </div>
+        </pdk-hint>
+        <pdk-select
+          class="ng-untouched ng-pristine ng-valid"
+          justified=""
           name="bookingType"
         >
-          <option
-            value=""
+          <select
+            class="govuk-select pdk-select--justified"
+            id="pdk-select-14"
+            name="bookingType"
           >
-             No booking type 
-          </option>
-          <option
-            value="VIDCVP"
-          >
-             Video - CVP 
-          </option>
-          <option
-            value="TELCVP"
-          >
-             Telephone - CVP 
-          </option>
-        </select>
-      </pdk-select>
-    </pdk-form-group>
-  </pdk-form-field><pdk-form-field
-    label="Enter Video - CVP link"
-    labeltype="small"
+            <option
+              value=""
+            >
+               No booking type 
+            </option>
+            <option
+              value="VIDCVP"
+            >
+               Video - CVP 
+            </option>
+            <option
+              value="TELCVP"
+            >
+               Telephone - CVP 
+            </option>
+          </select>
+        </pdk-select>
+      </pdk-form-group>
+    </pdk-form-field>
+  </pdk-grid><pdk-grid
+    class="govuk-!-padding-left-0 govuk-!-padding-right-0 govuk-grid-column-full"
+    full=""
+    pdk-padding-horizontal="0"
   >
-    <pdk-form-group
-      class="pdk-form-group"
+    <pdk-grid
+      class="govuk-grid-column-one-third"
+      one-third=""
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-form-control-15"
+      <pdk-form-field
+        label="Enter Video - CVP link"
+        labeltype="small"
       >
-         Enter Video - CVP link 
-      </label>
-      <input
-        class="ng-untouched ng-pristine ng-invalid govuk-input"
-        data-test-id="cloudVideoPlatformJoiningLink"
-        id="pdk-form-control-15"
-        name="joiningLink"
-        pdk-input=""
-        pdk-text-input=""
-        required=""
-        type="text"
-      />
-    </pdk-form-group>
-  </pdk-form-field><pdk-form-field
-    label="Enter Access code (PIN)"
-    labeltype="small"
-  >
-    <pdk-form-group
-      class="pdk-form-group"
+        <pdk-form-group
+          class="pdk-form-group"
+        >
+          <label
+            class="govuk-label govuk-label--s"
+            for="pdk-form-control-16"
+          >
+             Enter Video - CVP link 
+          </label>
+          <input
+            class="ng-untouched ng-pristine ng-invalid govuk-input"
+            data-test-id="cloudVideoPlatformJoiningLink"
+            id="pdk-form-control-16"
+            name="joiningLink"
+            pdk-input=""
+            pdk-text-input=""
+            required=""
+            type="text"
+          />
+        </pdk-form-group>
+      </pdk-form-field>
+    </pdk-grid>
+    <pdk-grid
+      class="govuk-grid-column-one-third"
+      one-third=""
     >
-      <label
-        class="govuk-label govuk-label--s"
-        for="pdk-form-control-16"
+      <pdk-form-field
+        label="Enter Access code (PIN)"
+        labeltype="small"
       >
-         Enter Access code (PIN) 
-      </label>
-      <input
-        class="ng-untouched ng-pristine ng-invalid govuk-input"
-        data-test-id="cloudVideoPlatformPin"
-        id="pdk-form-control-16"
-        name="pin"
-        pdk-input=""
-        pdk-text-input=""
-        required=""
-        type="text"
-      />
-    </pdk-form-group>
-  </pdk-form-field>
+        <pdk-form-group
+          class="pdk-form-group"
+        >
+          <label
+            class="govuk-label govuk-label--s"
+            for="pdk-form-control-15"
+          >
+             Enter Access code (PIN) 
+          </label>
+          <input
+            class="ng-untouched ng-pristine ng-invalid govuk-input"
+            data-test-id="cloudVideoPlatformPin"
+            id="pdk-form-control-15"
+            name="pin"
+            pdk-input=""
+            pdk-text-input=""
+            required=""
+            type="text"
+          />
+        </pdk-form-group>
+      </pdk-form-field>
+    </pdk-grid>
+  </pdk-grid>
 </cloud-video-platform-booking-type>
 `;

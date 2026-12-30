@@ -55,7 +55,6 @@ export class MagistratesSchedulingSlotsComponent {
   @Input() pageSize = 10;
   @Input() totalResults = 0;
   @Input() formConfig: AllocationsFormConfig | undefined;
-  @Input() showBookingType = false;
 
   @Input()
   set rotaBusinessTypes(rotaBusinessTypes: RotaBusinessType[]) {
