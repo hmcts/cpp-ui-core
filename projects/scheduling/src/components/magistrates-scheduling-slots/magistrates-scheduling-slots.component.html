@@ -48,8 +48,9 @@
     </pdk-pagination>
     } @if (formConfig) {
     <pdk-grid container>
-      @if (isFieldEnabled('hearingType')) {
+      @if (isFieldEnabled('hearingType') || isFieldEnabled('bookingType')) {
       <pdk-grid full pdk-padding-horizontal="0">
+        @if (isFieldEnabled('hearingType')) {
         <pdk-grid one-third>
           <pdk-form-field
             label="Hearing type"
@@ -67,6 +68,9 @@
             </pdk-select>
           </pdk-form-field>
         </pdk-grid>
+        } @if (isFieldEnabled('bookingType')) {
+        <cloud-video-platform-booking-type />
+        }
       </pdk-grid>
       } @if (isFieldEnabled('sendNotificationToParties')) {
       <pdk-grid one-half>
@@ -82,14 +86,6 @@
         </pdk-form-field>
       </pdk-grid>
       }
-    </pdk-grid>
-    } @if (showBookingType) {
-    <pdk-grid container>
-      <pdk-grid full pdk-padding-horizontal="0">
-        <pdk-grid one-third>
-          <cloud-video-platform-booking-type />
-        </pdk-grid>
-      </pdk-grid>
     </pdk-grid>
     }
     <div>

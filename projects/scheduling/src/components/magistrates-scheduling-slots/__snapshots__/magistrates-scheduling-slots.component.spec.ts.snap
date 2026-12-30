@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown below the hearing type 1`] = `
+exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown next to the hearing type 1`] = `
 <magistrates-scheduling-slots
   _hearingTypes={[Function Array]}
   _sendNotificationToParties="false"
@@ -22,7 +22,6 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
   selectedHearingTypeId={[Function String]}
   selectedSlotsModel={[Function Array]}
   selectionMode={[Function String]}
-  showBookingType={[Function Boolean]}
   slotsForm={[Function _PdkFormComponent]}
   slotsFormErrors="null"
   totalResults={[Function Number]}
@@ -151,7 +150,7 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
               >
                 <label
                   class="govuk-label govuk-label--s"
-                  for="pdk-select-12"
+                  for="pdk-select-10"
                 >
                    Hearing type 
                 </label>
@@ -169,7 +168,7 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
                 >
                   <select
                     class="govuk-select pdk-select--justified"
-                    id="pdk-select-12"
+                    id="pdk-select-10"
                     name="hearingTypeId"
                     required=""
                   >
@@ -183,22 +182,11 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
               </pdk-form-group>
             </pdk-form-field>
           </pdk-grid>
-        </pdk-grid>
-      </pdk-grid>
-      <pdk-grid
-        class="govuk-grid-row"
-        container=""
-      >
-        <pdk-grid
-          class="govuk-!-padding-left-0 govuk-!-padding-right-0 govuk-grid-column-full"
-          full=""
-          pdk-padding-horizontal="0"
-        >
-          <pdk-grid
-            class="govuk-grid-column-one-third"
-            one-third=""
-          >
-            <cloud-video-platform-booking-type>
+          <cloud-video-platform-booking-type>
+            <pdk-grid
+              class="govuk-grid-column-one-third"
+              one-third=""
+            >
               <pdk-form-field
                 hinttext="i.e. video link"
                 label="Booking type (optional)"
@@ -209,7 +197,7 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
                 >
                   <label
                     class="govuk-label govuk-label--s"
-                    for="pdk-select-10"
+                    for="pdk-select-12"
                   >
                      Booking type (optional) 
                   </label>
@@ -227,7 +215,7 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
                   >
                     <select
                       class="govuk-select pdk-select--justified"
-                      id="pdk-select-10"
+                      id="pdk-select-12"
                       name="bookingType"
                     >
                       <option
@@ -249,8 +237,8 @@ exports[`MagistratesSchedulingSlotsComponent booking type when shown is shown be
                   </pdk-select>
                 </pdk-form-group>
               </pdk-form-field>
-            </cloud-video-platform-booking-type>
-          </pdk-grid>
+            </pdk-grid>
+          </cloud-video-platform-booking-type>
         </pdk-grid>
       </pdk-grid>
       <div>
@@ -288,7 +276,6 @@ exports[`MagistratesSchedulingSlotsComponent should render 1`] = `
   selectedHearingTypeId="null"
   selectedSlotsModel={[Function Array]}
   selectionMode={[Function String]}
-  showBookingType="false"
   slotsForm="undefined"
   slotsFormErrors="null"
   totalResults="0"

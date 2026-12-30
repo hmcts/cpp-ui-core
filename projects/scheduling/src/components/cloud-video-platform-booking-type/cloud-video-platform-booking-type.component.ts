@@ -4,6 +4,7 @@ import {
   ErrorMessageConfig,
   PdkCore,
   PdkForm,
+  PdkGrid,
   PdkInput,
   PdkSelectComponent,
   PdkTextInput,
@@ -38,7 +39,7 @@ const pinErrorMessages: ErrorMessageConfig[] = [
 @Component({
   selector: 'cloud-video-platform-booking-type',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, PdkCore, PdkForm, PdkSelectComponent, PdkTextInput, PdkInput],
+  imports: [FormsModule, PdkCore, PdkForm, PdkGrid, PdkSelectComponent, PdkTextInput, PdkInput],
   templateUrl: './cloud-video-platform-booking-type.component.html'
 })
 export class CloudVideoPlatformBookingTypeComponent {
